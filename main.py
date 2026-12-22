@@ -1,6 +1,18 @@
 from fastapi import FastAPI
 from pymongo import MongoClient
 
+from pydantic import BaseModel
+class Student(BaseModel):
+        name:str
+        email:str
+        course:str
+        
+class StudentUpdate(BaseModel):
+        name:str |None=None
+        email:str |None=None
+        course:str | None=None
+        
+        
 app=FastAPI()
 
 client = MongoClient("mongodb://localhost:27017/")
