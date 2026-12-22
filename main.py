@@ -59,3 +59,15 @@ def create_student(student: Student):
         "message": "Student created successfully",
         "student_id": str(result.inserted_id)
     }
+    
+@app.get("/students")
+def get_students():
+
+    students = students_collection.find()
+
+    result = []
+
+    for student in students:
+        result.append(format_student(student))
+
+    return result
