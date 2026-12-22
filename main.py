@@ -1,7 +1,8 @@
 from fastapi import FastAPI
 from pymongo import MongoClient
-
+from fastapi import HTTPException
 from pydantic import BaseModel
+from bson import ObjectId
 class Student(BaseModel):
         name:str
         email:str
@@ -71,3 +72,24 @@ def get_students():
         result.append(format_student(student))
 
     return result
+
+@app.get("/find-one/{student_id}")
+def get_student(student_id: str):
+
+    if not ObjectId.is_valid(student_id):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid student ID"
+        )
+
+    student = students_collection.find_one({
+        "_id": ObjectId(student_id)
+    })
+
+    if student is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Student not found"
+        )
+
+    return format_student(student)
